@@ -2,8 +2,29 @@
 name = "hifi"
 version = "0.1.0-dev"
 description = "hifi: an independent, standalone version control system"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ammar" }]
 requires-python = ">=3.10"
 dependencies = []
+keywords = ["version-control", "vcs", "scm", "hifi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control",
+]
+
+[project.urls]
+Homepage = "https://github.com/ammar49-cyber/hifi"
+Documentation = "https://ammar49-cyber.github.io/hifi/"
+Source = "https://github.com/ammar49-cyber/hifi"
 
 [project.scripts]
 hifi = "hifi.cli:main"
