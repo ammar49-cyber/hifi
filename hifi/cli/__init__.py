@@ -43,9 +43,13 @@ USAGE_LINES = {
     "rev-parse":   "hifi rev-parse <name>... | --HEAD-ref",
     "pack":        "hifi pack",
     "clone":       "hifi clone <url> [<directory>]",
+phase-6/transport
     "ls-remote":   "hifi ls-remote <url>",
     "update":      "hifi update",
     "hub":         "hifi hub <subcommand> [...]",
+    "fetch":       "hifi fetch [<remote>]",
+    "update":      "hifi update",
+main
 }
 
 
@@ -245,6 +249,7 @@ def _parse(name, rest):
         return out
 
     if name == "clone":
+phase-6/transport
         out.update(url=None, directory=None)
         if rest and not rest[0].startswith("-"):
             out["url"] = rest[0]
@@ -254,15 +259,28 @@ def _parse(name, rest):
 
     if name == "ls-remote":
         out["url"] = rest[0] if rest else None
+        positional = [t for t in rest if not t.startswith("-")]
+        out["url"] = positional[0] if positional else None
+        out["directory"] = positional[1] if len(positional) > 1 else None
+        if not out["url"]:
+            raise UsageError("a repository URL is required")
+        return out
+
+    if name == "fetch":
+        positional = [t for t in rest if not t.startswith("-")]
+        out["remote"] = positional[0] if positional else None
+main
         return out
 
     if name == "update":
         return out
 
+phase-6/transport
     if name == "hub":
         out["subcommand"] = rest[0] if rest else None
         return out
 
+main
     raise UsageError(f"no parser for {name}")
 
 
