@@ -1,9 +1,12 @@
 [project]
 name = "hifi"
 version = "0.1.0-dev"
-description = "hifi — an alternative of git, built clean-room from reverse-engineered Git internals"
+description = "hifi: an independent, standalone version control system"
 requires-python = ">=3.10"
-dependencies = []  # stdlib only, per AGENTS.md
+dependencies = []
+
+[project.scripts]
+hifi = "hifi.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
