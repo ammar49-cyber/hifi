@@ -42,6 +42,10 @@ USAGE_LINES = {
     "checkout":    "hifi checkout <branch> | -b <new> | --detach <commit>",
     "rev-parse":   "hifi rev-parse <name>... | --HEAD-ref",
     "pack":        "hifi pack",
+    "clone":       "hifi clone <url> [<directory>]",
+    "ls-remote":   "hifi ls-remote <url>",
+    "update":      "hifi update",
+    "hub":         "hifi hub <subcommand> [...]",
 }
 
 
@@ -238,6 +242,25 @@ def _parse(name, rest):
         return out
 
     if name == "pack":
+        return out
+
+    if name == "clone":
+        out.update(url=None, directory=None)
+        if rest and not rest[0].startswith("-"):
+            out["url"] = rest[0]
+        if len(rest) > 1 and not rest[1].startswith("-"):
+            out["directory"] = rest[1]
+        return out
+
+    if name == "ls-remote":
+        out["url"] = rest[0] if rest else None
+        return out
+
+    if name == "update":
+        return out
+
+    if name == "hub":
+        out["subcommand"] = rest[0] if rest else None
         return out
 
     raise UsageError(f"no parser for {name}")
