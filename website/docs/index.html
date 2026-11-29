@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hifi — docs</title>
-<meta name="description" content="Format documentation for hifi: the object model, refs, index, packfiles and protocol, as reverse-engineered from git.">
+<meta name="description" content="Format documentation for hifi: the object model, refs, index, packfiles and network transport of the hifi version control system.">
 <link rel="stylesheet" href="../css/hifi.css">
 </head>
 <body>
@@ -21,23 +21,23 @@
 <main class="hero" style="max-width: 46rem;">
   <h1>Format <em>docs</em></h1>
   <p class="tagline">
-    Everything hifi implements is documented here, with the experiment that
-    proved each finding. Source of truth lives in the repo under
+    Every storage format hifi defines is documented here, with the design
+    rationale behind it. Source of truth lives in the repo under
     <code>docs/</code>; these pages make it browsable.
   </p>
 
   <ol class="phases">
     <li class="done"><a href="objects.html">The object model</a> — blobs, trees, commits, tags; the loose-object format</li>
     <li class="done"><a href="refs.html">Refs</a> — branches, symref HEAD, packed-refs, reflogs</li>
-    <li>Index — the staging area (coming in Phase 3)</li>
-    <li>Plumbing commands</li>
+    <li>Index — the staging area (coming next)</li>
+    <li>Plumbing and porcelain commands</li>
     <li>Packfiles &amp; delta compression</li>
-    <li>Transport — the smart protocol</li>
+    <li>Network transport</li>
   </ol>
 </main>
 
 <footer class="site-footer">
-  <p>hifi · an alternative of git · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
+  <p>hifi · version control · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
 </footer>
 
 </body>
