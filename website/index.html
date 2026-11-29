@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hifi — an alternative of git</title>
-<meta name="description" content="hifi is a from-scratch, clean-room alternative to git — content-addressed storage, packfiles, and the smart protocol, rebuilt and documented.">
+<title>hifi — version control</title>
+<meta name="description" content="hifi is an independent, standalone version control system — content-addressed storage, packfiles, and a network transport, built from scratch with zero dependencies.">
 <link rel="stylesheet" href="css/hifi.css">
 </head>
 <body>
@@ -20,38 +20,45 @@
 
 <main>
 <section class="hero">
-  <h1>Version control,<br><em>understood to the byte.</em></h1>
+  <h1>Version control,<br><em>built from scratch.</em></h1>
   <p class="tagline">
-    hifi is a from-scratch alternative to git. Every object, ref, index entry
-    and packfile is rebuilt clean-room from observed behavior — then verified
-    by round-tripping with git itself.
+    hifi is an independent, standalone version control system. Content-addressed
+    storage, delta-compressed packfiles, a fast staging index, and a network
+    transport — designed from first principles, in one clean codebase.
   </p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="https://github.com/ammar49-cyber/hifi">View source</a>
     <a class="btn btn-ghost" href="docs/index.html">Read the docs</a>
   </div>
-  <p class="hero-note">Status: pre-release · Python 3.10+ · zero dependencies</p>
+  <p class="hero-note">In development toward 0.1.0 · Python 3.10+ · zero dependencies</p>
 </section>
 
 <section id="about" class="features">
   <div class="feature">
     <h2>Content-addressed core</h2>
-    <p>Objects are stored exactly like git: zlib-deflated, SHA-1 addressed,
-       verified on read. hifi-written objects are readable by
-       <code>git cat-file</code>.</p>
+    <p>Every object is stored exactly once, identified by the hash of its
+       canonical form. Identical content deduplicates automatically; corrupt
+       storage is detected on read.</p>
   </div>
   <div class="feature">
-    <h2>Refs done right</h2>
-    <p>Loose refs, packed-refs with peeling, symref HEAD with unborn-branch
-       semantics, and reflogs git can parse — because branches are just files,
-       and hifi treats them that way.</p>
+    <h2>Packfiles with deltas</h2>
+    <p>Large histories stay compact: objects are grouped into packs with
+       delta compression, so moving history moves bytes, not files.</p>
   </div>
   <div class="feature">
-    <h2>No magic, only bytes</h2>
-    <p>Every format hifi implements is documented in the repo, phase by phase,
-       with the experiments that proved it. If you can read a hex dump, you can
-       read hifi's design.</p>
+    <h2>Fast, simple formats</h2>
+    <p>Anything on disk can be understood with a hex dump and ten minutes.
+       Atomic writes everywhere — a crash never corrupts a repository.</p>
   </div>
+</section>
+
+<section class="compat" style="max-width:46rem;margin:0 auto;padding:0 2rem 3rem;">
+  <h2 style="font-size:1.2rem;">Ecosystem compatibility</h2>
+  <p class="tagline">
+    hifi repositories interoperate with git tooling: existing repositories
+    are readable, and hifi-written repositories work with the ecosystem's
+    servers and clients. hifi remains its own system with its own roadmap.
+  </p>
 </section>
 
 <section class="roadmap">
@@ -60,16 +67,16 @@
     <li class="done">Objects — blobs, trees, commits, tags</li>
     <li class="done">Refs — branches, HEAD, packed-refs, reflogs</li>
     <li>Index — the staging area, stat cache</li>
-    <li>Plumbing commands</li>
+    <li>Plumbing and porcelain commands</li>
     <li>Packfiles &amp; delta compression</li>
-    <li>Transport — fetch/push over the smart protocol</li>
-    <li>hifi 0.1.0 — installers for Windows, Linux, macOS</li>
+    <li>Network transport — fetch/push</li>
+    <li>0.1.0 — installers for Windows, Linux, macOS</li>
   </ol>
 </section>
 </main>
 
 <footer class="site-footer">
-  <p>hifi · an alternative of git · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
+  <p>hifi · version control · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
 </footer>
 
 </body>

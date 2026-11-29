@@ -33,14 +33,14 @@
 &lt;oid&gt; refs/heads/main
 &lt;oid&gt; refs/tags/v1.0
 ^&lt;peeled-oid&gt;</code></pre>
-  <p>Written by <code>git gc</code>. Loose refs always shadow packed entries;
-  every write goes to the loose file.</p>
+  <p>Written by the ref packer during maintenance. Loose refs always shadow
+  packed entries; every write goes to the loose file.</p>
 
   <h2>Reflogs</h2>
   <p><code>logs/refs/heads/main</code> records every update, one per line:</p>
   <pre><code>&lt;old&gt; &lt;new&gt; &lt;name&gt; &lt;email&gt; &lt;ts&gt; &lt;tz&gt;\t&lt;message&gt;</code></pre>
-  <p>hifi appends entries in git's exact format, so <code>git reflog</code>
-  reads hifi's history natively.</p>
+  <p>Because the format is plain text with one entry per line, ref history is
+  auditable with any text tool — no special commands required.</p>
 
   <h2>Where it lives in hifi</h2>
   <p><code>hifi/core/refs/</code> — names, loose files, packed reader, HEAD,
@@ -48,7 +48,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>hifi · an alternative of git · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
+  <p>hifi · version control · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
 </footer>
 
 </body>
