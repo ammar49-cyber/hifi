@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hifi — an alternative of git</title>
+<meta name="description" content="hifi is a from-scratch, clean-room alternative to git — content-addressed storage, packfiles, and the smart protocol, rebuilt and documented.">
+<link rel="stylesheet" href="css/hifi.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">hifi<span class="brand-dot">.</span></a>
+  <nav class="site-nav">
+    <a href="#about">About</a>
+    <a href="docs/index.html">Docs</a>
+    <a href="https://github.com/ammar49-cyber/hifi">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Version control,<br><em>understood to the byte.</em></h1>
+  <p class="tagline">
+    hifi is a from-scratch alternative to git. Every object, ref, index entry
+    and packfile is rebuilt clean-room from observed behavior — then verified
+    by round-tripping with git itself.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="https://github.com/ammar49-cyber/hifi">View source</a>
+    <a class="btn btn-ghost" href="docs/index.html">Read the docs</a>
+  </div>
+  <p class="hero-note">Status: pre-release · Python 3.10+ · zero dependencies</p>
+</section>
+
+<section id="about" class="features">
+  <div class="feature">
+    <h2>Content-addressed core</h2>
+    <p>Objects are stored exactly like git: zlib-deflated, SHA-1 addressed,
+       verified on read. hifi-written objects are readable by
+       <code>git cat-file</code>.</p>
+  </div>
+  <div class="feature">
+    <h2>Refs done right</h2>
+    <p>Loose refs, packed-refs with peeling, symref HEAD with unborn-branch
+       semantics, and reflogs git can parse — because branches are just files,
+       and hifi treats them that way.</p>
+  </div>
+  <div class="feature">
+    <h2>No magic, only bytes</h2>
+    <p>Every format hifi implements is documented in the repo, phase by phase,
+       with the experiments that proved it. If you can read a hex dump, you can
+       read hifi's design.</p>
+  </div>
+</section>
+
+<section class="roadmap">
+  <h2>Roadmap</h2>
+  <ol class="phases">
+    <li class="done">Objects — blobs, trees, commits, tags</li>
+    <li class="done">Refs — branches, HEAD, packed-refs, reflogs</li>
+    <li>Index — the staging area, stat cache</li>
+    <li>Plumbing commands</li>
+    <li>Packfiles &amp; delta compression</li>
+    <li>Transport — fetch/push over the smart protocol</li>
+    <li>hifi 0.1.0 — installers for Windows, Linux, macOS</li>
+  </ol>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>hifi · an alternative of git · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
+</footer>
+
+</body>
+</html>

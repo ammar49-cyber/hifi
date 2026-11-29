@@ -1,0 +1,134 @@
+/* hifi website — one stylesheet, system fonts, no frameworks.
+   Palette: ink on paper, with one git-green accent. Deliberately quiet. */
+
+:root {
+  --ink: #1a1d21;
+  --paper: #fafafa;
+  --dim: #5c6370;
+  --accent: #2ea44f;   /* git green */
+  --rule: #e3e5e8;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+/* header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.brand-dot { color: var(--accent); }
+.site-nav a {
+  text-decoration: none;
+  margin-left: 1.25rem;
+  color: var(--dim);
+}
+.site-nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+}
+.hero h1 {
+  font-size: 2.6rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.tagline {
+  font-size: 1.1rem;
+  color: var(--dim);
+  margin: 0 0 2rem;
+}
+.hero-cta { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.07); }
+.btn-ghost { border: 1px solid var(--rule); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--dim); }
+.hero-note { color: var(--dim); font-size: 0.85rem; }
+
+/* features */
+.features {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem 2rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.feature h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.feature p { margin: 0; color: var(--dim); font-size: 0.92rem; }
+.feature code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: #eef0f2;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* roadmap */
+.roadmap { max-width: 46rem; margin: 0 auto; padding: 0 2rem 4rem; }
+.roadmap h2 { font-size: 1.2rem; }
+.phases { list-style: none; padding: 0; counter-reset: phase; }
+.phases li {
+  counter-increment: phase;
+  padding: 0.45rem 0 0.45rem 2.5rem;
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+  color: var(--dim);
+}
+.phases li::before {
+  content: counter(phase);
+  position: absolute;
+  left: 0;
+  font-family: var(--mono);
+  color: var(--dim);
+}
+.phases li.done { color: var(--ink); }
+.phases li.done::before { color: var(--accent); font-weight: 700; }
+
+/* footer */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+.site-footer a { color: inherit; }
+
+/* responsive */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 2rem; }
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+}
