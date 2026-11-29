@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hifi — refs</title>
+<link rel="stylesheet" href="../css/hifi.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html">hifi<span class="brand-dot">.</span></a>
+  <nav class="site-nav">
+    <a href="../index.html#about">About</a>
+    <a href="index.html">Docs</a>
+    <a href="https://github.com/ammar49-cyber/hifi">GitHub</a>
+  </nav>
+</header>
+
+<main class="hero">
+  <h1>Refs are <em>files</em></h1>
+  <p class="tagline">A branch is a one-line file containing an object id. Everything else is convention.</p>
+
+  <h2>On disk</h2>
+  <ul>
+    <li><code>refs/heads/main</code> → one line: <code>&lt;oid&gt;</code></li>
+    <li><code>HEAD</code> → <code>ref: refs/heads/main</code> (symbolic) or a raw oid (detached)</li>
+    <li>unborn HEAD: the named branch file doesn't exist yet — the fresh-init state</li>
+  </ul>
+
+  <h2>Packed refs</h2>
+  <pre><code># pack-refs with: peeled fully-peeled &lt;packer-oid&gt;
+&lt;oid&gt; refs/heads/main
+&lt;oid&gt; refs/tags/v1.0
+^&lt;peeled-oid&gt;</code></pre>
+  <p>Written by <code>git gc</code>. Loose refs always shadow packed entries;
+  every write goes to the loose file.</p>
+
+  <h2>Reflogs</h2>
+  <p><code>logs/refs/heads/main</code> records every update, one per line:</p>
+  <pre><code>&lt;old&gt; &lt;new&gt; &lt;name&gt; &lt;email&gt; &lt;ts&gt; &lt;tz&gt;\t&lt;message&gt;</code></pre>
+  <p>hifi appends entries in git's exact format, so <code>git reflog</code>
+  reads hifi's history natively.</p>
+
+  <h2>Where it lives in hifi</h2>
+  <p><code>hifi/core/refs/</code> — names, loose files, packed reader, HEAD,
+  reflog, and the resolver that walks the full chain.</p>
+</main>
+
+<footer class="site-footer">
+  <p>hifi · an alternative of git · <a href="https://github.com/ammar49-cyber/hifi">ammar49-cyber/hifi</a></p>
+</footer>
+
+</body>
+</html>
