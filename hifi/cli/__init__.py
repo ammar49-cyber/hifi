@@ -1,4 +1,4 @@
-"""hifi.cli — argument parsing and dispatch.
+"""hifi.cli - argument parsing and dispatch.
 
 A hand-rolled parser: no argparse subcommand magic, just explicit tables.
 Each command's flags live next to its runner in one place, so adding a
@@ -10,7 +10,7 @@ from __future__ import annotations
 import sys
 from typing import Any
 
-from hifi.commands import all as _all  # noqa: F401 — triggers registration
+from hifi.commands import all as _all  # noqa: F401 - triggers registration
 from hifi.commands.context import Context
 from hifi.commands.registry import REGISTRY
 from hifi.utils.errors import HifiError, NotARepoError, UsageError
@@ -20,19 +20,14 @@ class Args:
     """Attribute bag the command runners read."""
 
     def __init__(self, **kw: Any) -> None:
-        for flag in ("context",):
-            if flag not in kw:
-                pass
         self.__dict__.update(kw)
 
     def __getattr__(self, name: str) -> Any:
-        # commands use getattr(args, 'x', default) for optional flags;
-        # this hook makes missing flags come back as None
         return None
 
 
 USAGE_LINES = {
-    "init":        "hifi init [directory]",
+    "init":        "hifi init [directory] [-b <branch>]",
     "hash-object": "hifi hash-object [-w] [-t <type>] [--] <file>...",
     "cat-file":    "hifi cat-file (-t | -s | -p) <object>...",
     "write-tree":  "hifi write-tree",
@@ -46,10 +41,11 @@ USAGE_LINES = {
     "tag":         "hifi tag [<name> [<target>]] [-a -m <msg>]",
     "checkout":    "hifi checkout <branch> | -b <new> | --detach <commit>",
     "rev-parse":   "hifi rev-parse <name>... | --HEAD-ref",
+    "pack":        "hifi pack",
 }
 
 
-def main(argv: "list[str]" | None = None) -> int:
+def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
 
     if not argv or argv[0] in ("-h", "--help", "help"):
@@ -84,10 +80,8 @@ def main(argv: "list[str]" | None = None) -> int:
         return exc.exit_code
 
 
-# ---------- per-command parsing (explicit, no magic) ----------
-
-def _parse(name: str, rest: "list[str]") -> dict:
-    out: dict[str, Any] = {"context": None}
+def _parse(name, rest):
+    out = {"context": None}
 
     if name == "init":
         if rest and not rest[0].startswith("-"):
@@ -161,9 +155,9 @@ def _parse(name: str, rest: "list[str]") -> dict:
             tok = rest[i]
             if tok == "-m" and i + 1 < len(rest):
                 out["message"] = rest[i + 1]; i += 1
-            elif tok in ("--author-name",) and i + 1 < len(rest):
+            elif tok == "--author-name" and i + 1 < len(rest):
                 out["author_name"] = rest[i + 1]; i += 1
-            elif tok in ("--author-email",) and i + 1 < len(rest):
+            elif tok == "--author-email" and i + 1 < len(rest):
                 out["author_email"] = rest[i + 1]; i += 1
             i += 1
         if not out["message"]:
@@ -243,11 +237,14 @@ def _parse(name: str, rest: "list[str]") -> dict:
     if name == "write-tree":
         return out
 
+    if name == "pack":
+        return out
+
     raise UsageError(f"no parser for {name}")
 
 
-def _print_help() -> None:
-    print("hifi — version control\n")
+def _print_help():
+    print("hifi - version control\n")
     print("usage: hifi <command> [<args>]\n")
     plumbing = [c for c in REGISTRY.values() if not c.porcelain]
     porcelain = [c for c in REGISTRY.values() if c.porcelain]
