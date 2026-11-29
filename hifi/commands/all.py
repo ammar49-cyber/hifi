@@ -9,8 +9,10 @@ from hifi.commands import (  # noqa: F401
     branch,
     cat_file,
     checkout,
+    clone_cmd,
     commit,
     commit_tree,
+    fetch_cmd,
     hash_object,
     init,
     log,
@@ -18,6 +20,7 @@ from hifi.commands import (  # noqa: F401
     rev_parse,
     status,
     tag,
+    update_cmd,
     update_ref,
     write_tree,
 )
