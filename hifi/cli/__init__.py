@@ -42,6 +42,9 @@ USAGE_LINES = {
     "checkout":    "hifi checkout <branch> | -b <new> | --detach <commit>",
     "rev-parse":   "hifi rev-parse <name>... | --HEAD-ref",
     "pack":        "hifi pack",
+    "clone":       "hifi clone <url> [<directory>]",
+    "fetch":       "hifi fetch [<remote>]",
+    "update":      "hifi update",
 }
 
 
@@ -238,6 +241,22 @@ def _parse(name, rest):
         return out
 
     if name == "pack":
+        return out
+
+    if name == "clone":
+        positional = [t for t in rest if not t.startswith("-")]
+        out["url"] = positional[0] if positional else None
+        out["directory"] = positional[1] if len(positional) > 1 else None
+        if not out["url"]:
+            raise UsageError("a repository URL is required")
+        return out
+
+    if name == "fetch":
+        positional = [t for t in rest if not t.startswith("-")]
+        out["remote"] = positional[0] if positional else None
+        return out
+
+    if name == "update":
         return out
 
     raise UsageError(f"no parser for {name}")
