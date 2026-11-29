@@ -1,0 +1,16 @@
+[project]
+name = "hifi"
+version = "0.1.0-dev"
+description = "hifi — an alternative of git, built clean-room from reverse-engineered Git internals"
+requires-python = ">=3.10"
+dependencies = []  # stdlib only, per AGENTS.md
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["hifi*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
